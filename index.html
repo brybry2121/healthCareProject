@@ -3219,3 +3219,1840 @@
         <p style="margin: 0;">Consistent results are yielded across all three strategies, demonstrating flexibility in handling business logic.</p>
     </div>
 </div>
+<meta charset="UTF-8">
+  <title>DunaHealthCare Reporting Extension Portfolio</title>
+  <style>
+    :root {
+      --primary-navy: #2c3e50;
+      --duna-pink: #FF69B4;
+      --sql-blue: #0078d4;
+      --sql-green: #218838;
+      --sql-orange: #e67e22;
+      --tableau-ext: #e97627;
+      --bg-gray: #f8f9fa;
+    }
+
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; margin: 0; background: #eee; }
+    .container { max-width: 1000px; margin: 30px auto; background: white; padding: 40px; box-shadow: 0 0 20px rgba(0,0,0,0.2); border-radius: 8px; }
+    
+    h1 { color: var(--primary-navy); border-bottom: 4px solid var(--duna-pink); padding-bottom: 10px; text-align: center; margin-bottom: 5px; }
+    h2 { background: var(--bg-gray); color: var(--primary-navy); padding: 10px; border-left: 6px solid var(--duna-pink); margin-top: 35px; }
+    h3 { color: var(--primary-navy); border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px; }
+
+    .impl-key { background: #fff0f5; padding: 20px; border-radius: 8px; border: 1px solid var(--duna-pink); margin: 20px 0; }
+    .impl-key ul { list-style: none; padding: 0; display: flex; justify-content: space-around; flex-wrap: wrap; margin: 0; }
+    .impl-key li { font-weight: bold; color: var(--primary-navy); }
+    .impl-key li::before { content: "• "; color: var(--duna-pink); font-size: 1.2em; }
+
+    .purpose-box { background: #fdf2f8; border-left: 5px solid var(--duna-pink); padding: 15px; margin: 15px 0; }
+    .purpose-box strong { color: var(--duna-pink); text-transform: uppercase; letter-spacing: 1px; }
+
+    .code-block { background: #282c34; color: #abb2bf; padding: 25px; border-radius: 6px; font-family: 'Consolas', monospace; overflow-x: auto; font-size: 0.95em; border: 1px solid #444; line-height: 1.6; margin: 15px 0; white-space: pre; }
+    .kw { color: #c678dd; } 
+    .fn { color: #61afef; } 
+    .num { color: #d19a66; }
+
+    table { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.95em; }
+    th { background: var(--primary-navy); color: white; padding: 12px; text-align: left; border: 1px solid #ddd; }
+    td { padding: 12px; border: 1px solid #ddd; }
+    tr:nth-child(even) { background-color: #fcfcfc; }
+
+    .figure-space { margin-top: 30px; } /* Ensures a blank line before caption */
+    .figure { border: 1px solid #ddd; padding: 10px; margin: 10px 0 30px 0; background: #fafafa; text-align: center; }
+    .figure-title { font-weight: bold; color: #555; }
+    
+    .subtitle { text-align: center; font-weight: bold; color: #666; font-size: 1.2em; margin-top: 10px; }
+    .optional-sub { text-align: center; color: #888; font-style: italic; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>DunaHealthCareInsurance Reporting Extension</h1>
+  <div class="subtitle">SQL Analytics and Tableau Integration</div>
+  <div class="optional-sub">Transforming an Operational SQL Server Project into a Business Intelligence and Tableau Reporting Solution</div>
+
+  <div class="impl-key">
+    <div style="text-align: center; font-weight: bold; margin-bottom: 10px; text-decoration: underline;">Project Implementation Key:</div>
+    <ul>
+      <li>SQL: Table Variables</li>
+      <li>SQL: CTE Logic</li>
+      <li>SQL: Derived Tables</li>
+      <li>Integration: Tableau</li>
+    </ul>
+  </div>
+
+  <h2>1. Introduction</h2>
+  <p>The DunaHealthCareInsurance database project had already been implemented as a complete SQL Server solution for managing healthcare insurance operations. The original project included the core operational tables required to store users, insurance policies, claims, providers, and invoices.</p>
+  <p>After completing the original implementation, the next phase focused on reporting and visual analytics. To make the project suitable for business intelligence and dashboarding, the dataset was expanded so that each major table contained at least 20 records. This additional data volume improved the realism of the reporting environment and made the database more suitable for Tableau-based analysis.</p>
+  <p>This reporting extension demonstrates how an operational SQL database can be transformed into a business intelligence asset through two connected approaches: SQL Analytical Reporting and Tableau Visual Analytics.</p>
+
+  <h2>2. Reporting Extension Overview</h2>
+  <p>This phase did not rebuild the original database. Instead, it extended the already completed DunaHealthCareInsurance project for reporting purposes. The focus was on preparing the project data for analysis, validation, and dashboard development.</p>
+  <p>The reporting extension included the following activities:</p>
+  <ul>
+    <li>Reviewing the existing project tables in SQL Server</li>
+    <li>Adding records so each major table contains at least 20 rows</li>
+    <li>Verifying relationships across all reporting tables</li>
+    <li>Creating advanced analytical SQL queries using table variables, CTEs, and derived tables</li>
+    <li>Building a Tableau-ready reporting layer through a master SQL view</li>
+  </ul>
+
+  <h2>3. Existing Project Tables Used for Reporting</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Table Name</th>
+        <th>Record Count</th>
+        <th>Reporting Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Users</td><td>20</td><td>Demographic and policyholder analysis</td></tr>
+      <tr><td>InsurancePolicy1</td><td>27</td><td>Policy utilization and coverage reporting</td></tr>
+      <tr><td>Claim2</td><td>21</td><td>Claim transaction and reimbursement analysis</td></tr>
+      <tr><td>Provider1</td><td>20</td><td>Healthcare provider performance analysis</td></tr>
+      <tr><td>Invoice</td><td>23</td><td>Billing and financial reporting</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Description of the Five Reporting Tables</h2>
+  
+  <h3>4.1 Users</h3>
+  <p>The Users table stores the master profile of each insurance member. It contains demographic information such as full name, date of birth, gender, and contact details. In the reporting phase, this table supports customer-level analysis and links policyholders to claims.</p>
+  <div class="figure-space"></div>
+  <div class="figure"><div class="figure-title">Figure 1: Users Table Used for Reporting</div></div>
+<div style="text-align: center; margin-bottom: 30px;">
+            <img src="images/excel-step0045.png" alt="Table Variable Results" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px;">
+            <p style="margin-top: 10px; font-style: italic; color: #666; font-size: 0.9em;">Figure 2: Analysis results for users 1, 3, 4, and 5 holding multiple policies.</p>
+        </div>
+  <h3>4.2 InsurancePolicy1</h3>
+  <p>The InsurancePolicy1 table contains insurance policy details including coverage limits and status. In the reporting phase, this table supports policy utilization analysis and coverage tracking.</p>
+  <div class="figure-space"></div>
+  <div class="figure"><div class="figure-title">Figure 2: InsurancePolicy1 Table Used for Reporting</div></div>
+<div style="text-align: center; margin-bottom: 30px;">
+            <img src="images/excel-step0046.png" alt="Table Variable Results" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px;">
+            <p style="margin-top: 10px; font-style: italic; color: #666; font-size: 0.9em;">Figure 2: Analysis results for users 1, 3, 4, and 5 holding multiple policies.</p>
+        </div>
+  <h3>4.3 Claim2</h3>
+  <p>The Claim2 table contains reimbursement transactions. This table is central to reporting because it supports claim analysis, financial summaries, and trend dashboards.</p>
+  <div class="figure-space"></div>
+  <div class="figure"><div class="figure-title">Figure 3: Claim2 Table Used for Reporting</div></div>
+<div style="text-align: center; margin-bottom: 30px;">
+            <img src="images/excel-step0047.png" alt="Table Variable Results" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px;">
+            <p style="margin-top: 10px; font-style: italic; color: #666; font-size: 0.9em;">Figure 2: Analysis results for users 1, 3, 4, and 5 holding multiple policies.</p>
+        </div>
+  <h3>4.4 Provider1</h3>
+  <p>The Provider1 table stores healthcare provider information. In reporting, it is used to analyze provider billing activity and invoice-related performance.</p>
+  <div class="figure-space"></div>
+  <div class="figure"><div class="figure-title">Figure 4: Provider1 Table Used for Reporting</div></div>
+<div style="text-align: center; margin-bottom: 30px;">
+            <img src="images/excel-step0048.png" alt="Table Variable Results" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px;">
+            <p style="margin-top: 10px; font-style: italic; color: #666; font-size: 0.9em;">Figure 2: Analysis results for users 1, 3, 4, and 5 holding multiple policies.</p>
+        </div>
+  <h3>4.5 Invoice</h3>
+  <p>The Invoice table stores financial billing records associated with claims and providers. It is essential for provider billing analysis and financial reporting.</p>
+  <div class="figure-space"></div>
+  <div class="figure"><div class="figure-title">Figure 5: Invoice Table Used for Reporting</div></div>
+<div style="text-align: center; margin-bottom: 30px;">
+            <img src="images/excel-step0049.png" alt="Table Variable Results" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px;">
+            <p style="margin-top: 10px; font-style: italic; color: #666; font-size: 0.9em;">Figure 2: Analysis results for users 1, 3, 4, and 5 holding multiple policies.</p>
+        </div>
+  <h2>5. Data Expansion for Reporting Readiness</h2>
+  <p>To support analytics and visual reporting, the original project data was extended so that each main table contained at least 20 records. After the reporting extension, the database contained 20 records in Users, 27 in InsurancePolicy1, 21 in Claim2, 20 in Provider1, and 23 in Invoice. This step was necessary because meaningful Tableau dashboards require a reasonable volume of data for comparison, aggregation, and trend analysis.</p>
+  <div class="figure-space"></div>
+  <div class="figure"><div class="figure-title">Figure 6: Row Count Validation for Reporting Dataset</div></div>
+<div style="text-align: center; margin-bottom: 30px;">
+            <img src="images/excel-step0050.png" alt="Table Variable Results" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px;">
+            <p style="margin-top: 10px; font-style: italic; color: #666; font-size: 0.9em;">Figure 2: Analysis results for users 1, 3, 4, and 5 holding multiple policies.</p>
+        </div>
+  <h2>6. Multi-Table Verification</h2>
+  <p>Before beginning analytical reporting, the project data was verified across all five reporting tables in SQL Server Management Studio. This step confirmed that the relationships between users, policies, claims, providers, and invoices remained valid after the dataset was expanded. The verification process ensured that the reporting layer was built on consistent and reliable project data.</p>
+  <div class="figure-space"></div>
+  <div class="figure"><div class="figure-title">Figure 7: Multi-Table Verification in SSMS</div></div>
+<div style="text-align: center; margin-bottom: 30px;">
+            <img src="images/excel-step0051.png" alt="Table Variable Results" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px;">
+            <p style="margin-top: 10px; font-style: italic; color: #666; font-size: 0.9em;">Figure 2: Analysis results for users 1, 3, 4, and 5 holding multiple policies.</p>
+        </div>
+  <h2>7. Reporting Approach 1: SQL Analytical Reporting</h2>
+  
+  <h3 style="color: var(--sql-blue);">7.1 Table Variable Strategy</h3>
+  <div class="purpose-box">
+    <strong>Purpose:</strong> This method stages aggregated claim data in memory before final analysis, improving control over intermediate reporting logic.
+  </div>
+  <div class="code-block">
+<span class="kw">DECLARE</span> @ClaimAmountByUserPolicy <span class="kw">TABLE</span> (
+    user_id <span class="num">INT</span>,
+    policy_id <span class="num">INT</span>,
+    total_claim_amount <span class="num">DECIMAL</span>(<span class="num">10</span>,<span class="num">2</span>)
+);
+
+<span class="kw">INSERT INTO</span> @ClaimAmountByUserPolicy
+<span class="kw">SELECT</span>
+    user_id,
+    policy_id,
+    <span class="fn">SUM</span>(claim_amount) <span class="kw">AS</span> total_claim_amount
+<span class="kw">FROM</span> dbo.Claim2
+<span class="kw">GROUP BY</span> user_id, policy_id;
+
+<span class="kw">SELECT</span> *
+<span class="kw">FROM</span> @ClaimAmountByUserPolicy;</div>
+  <div class="figure-space"></div>
+  <div class="figure"><div class="figure-title">Figure 8: SQL Reporting Using Table Variable</div></div>
+<div style="text-align: center; margin-bottom: 30px;">
+            <img src="images/excel-step0052.png" alt="Table Variable Results" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px;">
+            <p style="margin-top: 10px; font-style: italic; color: #666; font-size: 0.9em;">Figure 2: Analysis results for users 1, 3, 4, and 5 holding multiple policies.</p>
+        </div>
+  <h3 style="color: var(--sql-green);">7.2 Common Table Expression (CTE) Strategy</h3>
+  <div class="purpose-box">
+    <strong>Purpose:</strong> This strategy organizes aggregation logic into a clean, reusable structure, significantly increasing query maintainability for complex insurance reporting.
+  </div>
+  <div class="code-block">
+<span class="kw">WITH</span> ClaimAmountByUserPolicy <span class="kw">AS</span> (
+    <span class="kw">SELECT</span>
+        user_id,
+        policy_id,
+        <span class="fn">SUM</span>(claim_amount) <span class="kw">AS</span> total_claim_amount
+    <span class="kw">FROM</span> dbo.Claim2
+    <span class="kw">GROUP BY</span> user_id, policy_id
+)
+<span class="kw">SELECT</span> *
+<span class="kw">FROM</span> ClaimAmountByUserPolicy;</div>
+  <div class="figure-space"></div>
+  <div class="figure"><div class="figure-title">Figure 9: SQL Reporting Using CTE</div></div>
+<div style="text-align: center; margin-bottom: 30px;">
+            <img src="images/excel-step0053.png" alt="Table Variable Results" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px;">
+            <p style="margin-top: 10px; font-style: italic; color: #666; font-size: 0.9em;">Figure 2: Analysis results for users 1, 3, 4, and 5 holding multiple policies.</p>
+        </div>
+  <h3 style="color: var(--sql-orange);">7.3 Derived Table Strategy</h3>
+  <div class="purpose-box">
+    <strong>Purpose:</strong> This approach allows for real-time comparison of totals against business constraints, such as coverage limits, within a single execution block.
+  </div>
+  <div class="code-block">
+<span class="kw">SELECT</span>
+    A.user_id,
+    A.policy_id,
+    <span class="fn">AVG</span>(
+        <span class="kw">CASE</span>
+            <span class="kw">WHEN</span> A.total_claim_amount > B.coverage_limit <span class="kw">THEN</span> B.coverage_limit
+            <span class="kw">ELSE</span> A.total_claim_amount
+        <span class="kw">END</span>
+    ) <span class="kw">AS</span> average_claim_amount
+<span class="kw">FROM</span> (
+    <span class="kw">SELECT</span>
+        user_id,
+        policy_id,
+        <span class="fn">SUM</span>(claim_amount) <span class="kw">AS</span> total_claim_amount
+    <span class="kw">FROM</span> dbo.Claim2
+    <span class="kw">GROUP BY</span> user_id, policy_id
+) <span class="kw">AS</span> A
+<span class="kw">JOIN</span> dbo.InsurancePolicy1 <span class="kw">AS</span> B
+    <span class="kw">ON</span> A.policy_id = B.policy_id
+<span class="kw">GROUP BY</span> A.user_id, A.policy_id;</div>
+  <div class="figure-space"></div>
+  <div class="figure"><div class="figure-title">Figure 10: SQL Reporting Using Derived Table</div></div>
+<div style="text-align: center; margin-bottom: 30px;">
+            <img src="images/excel-step0054.png" alt="Table Variable Results" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px;">
+            <p style="margin-top: 10px; font-style: italic; color: #666; font-size: 0.9em;">Figure 2: Analysis results for users 1, 3, 4, and 5 holding multiple policies.</p>
+        </div>
+  <h2>8. Reporting Approach 2: Tableau Visual Analytics</h2>
+  <p>The second reporting approach focused on using Tableau as the visualization layer for the SQL reporting environment. To support this integration, a master reporting view was created to serve as a single reporting source.</p>
+  
+  <h3>8.1 Tableau Master Reporting View</h3>
+  <div class="code-block">
+<span class="kw">CREATE OR ALTER VIEW</span> dbo.vw_tableau_healthcare_report <span class="kw">AS</span>
+<span class="kw">SELECT</span>
+    u.user_id,
+    u.name <span class="kw">AS</span> user_name,
+    u.gender,
+    u.city,
+    u.state,
+    p.policy_number,
+    p.premium_amount,
+    p.coverage_limit,
+    p.policy_status,
+    c.claim_id,
+    c.claim_date,
+    c.claim_amount,
+    c.status_Status <span class="kw">AS</span> claim_status,
+    pr.name <span class="kw">AS</span> provider_name,
+    i.invoice_id,
+    i.total_amount
+<span class="kw">FROM</span> dbo.Users u
+<span class="kw">LEFT JOIN</span> dbo.InsurancePolicy1 p
+    <span class="kw">ON</span> u.user_id = p.user_id
+<span class="kw">LEFT JOIN</span> dbo.Claim2 c
+    <span class="kw">ON</span> p.policy_id = c.policy_id
+   <span class="kw">AND</span> u.user_id = c.user_id
+<span class="kw">LEFT JOIN</span> dbo.Invoice i
+    <span class="kw">ON</span> c.claim_id = i.claim_id
+<span class="kw">LEFT JOIN</span> dbo.Provider1 pr
+    <span class="kw">ON</span> i.provider_id = pr.provider_id;</div>
+  <p>The Tableau reporting view consolidates the five core tables into a single dataset, simplifying dashboard creation and improving consistency across analytical outputs. This design reduces manual joins inside Tableau and supports faster, cleaner visualization development.</p>
+  <div class="figure-space"></div>
+  <div class="figure"><div class="figure-title">Figure 11: Master Reporting View for Tableau</div></div>
+<div style="text-align: center; margin-bottom: 30px;">
+            <img src="images/excel-step0055.png" alt="Table Variable Results" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px;">
+            <p style="margin-top: 10px; font-style: italic; color: #666; font-size: 0.9em;">Figure 2: Analysis results for users 1, 3, 4, and 5 holding multiple policies.</p>
+        </div>
+  <h2>9. Conclusion</h2>
+  <p>This reporting extension successfully transforms the DunaHealthCareInsurance operational database into an end-to-end business intelligence solution. By expanding the dataset, validating the five reporting tables, and implementing both SQL analytical methods and a Tableau visual layer, the project demonstrates readiness for healthcare reporting and decision support.</p>
+  <p>The final result demonstrates that an already completed SQL Server database can be successfully extended beyond transaction processing and repurposed as a foundation for analytical reporting, dashboard development, and visual intelligence.</p>
+</div>
+<div class="portfolio-final-polished">
+
+    <div class="header-master">
+        <h1 style="margin:0; font-size: 2.2em;">10. Practical Tableau Implementation from Scratch</h1>
+        <p style="margin:10px 0 0 0; opacity: 0.9;">End-to-End Business Intelligence: DunaHealthCareInsurance Project</p>
+    </div>
+
+    <h2>10.1 Introduction to Tableau Integration</h2>
+    <p>Following the technical extension of the DunaHealthCareInsurance SQL database, Tableau was implemented as the final visualization layer. This transition bridges the gap between raw data and actionable <strong>visual intelligence</strong>, establishing a live connection to the SQL layer to support data-driven strategic planning and risk assessment.</p>
+
+    <h2>10.2 Tableau Data Source Construction</h2>
+    <p>To ensure centralized logic and a "single source of truth," a <strong>Master Reporting View</strong> was constructed. This view utilizes a composite join on <code>policy_id</code> and <code>user_id</code> to maintain record integrity across all reporting dimensions.</p>
+
+    <div class="sql-code-block">
+<span class="sql-k">CREATE OR ALTER VIEW</span> dbo.vw_tableau_healthcare_report <span class="sql-k">AS</span>
+<span class="sql-k">SELECT</span>
+    u.user_id, u.name <span class="sql-k">AS</span> user_name, u.gender, u.city, u.state,
+    p.policy_number, p.premium_amount, p.coverage_limit, p.policy_status,
+    c.claim_id, c.claim_date, c.claim_amount, c.status_Status <span class="sql-k">AS</span> claim_status,
+    pr.name <span class="sql-k">AS</span> provider_name, i.invoice_id, i.total_amount
+<span class="sql-k">FROM</span> dbo.Users u
+<span class="sql-j">LEFT JOIN</span> dbo.InsurancePolicy1 p <span class="sql-k">ON</span> u.user_id = p.user_id
+<span class="sql-j">LEFT JOIN</span> dbo.Claim2 c <span class="sql-k">ON</span> p.policy_id = c.policy_id <span class="sql-j">AND</span> u.user_id = c.user_id
+<span class="sql-j">LEFT JOIN</span> dbo.Invoice i <span class="sql-k">ON</span> c.claim_id = i.claim_id
+<span class="sql-j">LEFT JOIN</span> dbo.Provider1 pr <span class="sql-k">ON</span> i.provider_id = pr.provider_id;
+    </div>
+    <div class="fig-caption">Figure 12: SQL Master Reporting View Logic and Result Set in SSMS</div>
+<div style="text-align: center; margin-bottom: 30px;">
+            <img src="images/excel-step0056.png" alt="Table Variable Results" style="max-width: 100%; border: 1px solid #ddd; border-radius: 4px;">
+            <p style="margin-top: 10px; font-style: italic; color: #666; font-size: 0.9em;">Figure 2: Analysis results for users 1, 3, 4, and 5 holding multiple policies.</p>
+        </div>
+    <h2>11. Step-by-Step Practical Tableau Setup</h2>
+
+    <div class="step-card">
+        <span class="step-header">Step 1: Launch Tableau Desktop</span>
+        Open the application to access the start page and initiate a new "from scratch" BI project.
+       
+    </div>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DunaHealthCareInsurance - SQL Server to Tableau Public Workflow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>Project ETL Documentation</h1>
+  <p>SQL Server to Tableau Public via CSV Export Workflow</p>
+</header>
+
+<div class="step">
+  <h2>Purpose of This Workflow</h2>
+  <p>
+    Because Tableau Public does not provide a direct Microsoft SQL Server connector in the installed edition used
+    for this project, the reporting dataset was exported from SQL Server Management Studio as a CSV file and then
+    imported into Tableau Public for business intelligence visualization.
+  </p>
+  <div class="note">
+    This workflow preserves the SQL reporting logic while overcoming software connector limitations in Tableau Public.
+  </div>
+</div>
+
+<div class="step">
+  <h2>Step 1: Initiate SQL Server Export Wizard</h2>
+  <p>
+    In SQL Server Management Studio (SSMS), right-click the
+    <strong>DunaHealthCareInsurance</strong> database, navigate to
+    <strong>Tasks</strong>, and select <strong>Export Data</strong>.
+    This launches the SQL Server Import and Export Wizard.
+  </p>
+  <div class="figure">
+    <img src="images/excel-step0057.png" alt="Initiate Export Data from SSMS">
+    <div class="caption">Figure 1: Launching the Export Data option from the DunaHealthCareInsurance database.</div>
+  </div>
+</div>
+
+<div class="step">
+  <h2>Step 2: Open the SQL Server Import and Export Wizard</h2>
+  <p>
+    The wizard provides a guided method for exporting structured SQL data into a flat file format such as CSV.
+  </p>
+  <div class="figure">
+    <img src="images/excel-step0058.png" alt="Welcome to SQL Server Import and Export Wizard">
+    <div class="caption">Figure 2: Welcome screen of the SQL Server Import and Export Wizard.</div>
+  </div>
+</div>
+
+<div class="step">
+  <h2>Step 3: Define Flat File Destination</h2>
+  <p>
+    Set the destination to <span class="highlight">Flat File Destination</span>.
+    This is required because Tableau Public uses local file-based import rather than direct SQL Server connectivity.
+  </p>
+  <div class="figure">
+    <img src="images/excel-step0059.png" alt="Choose Destination Flat File Destination">
+    <div class="caption">Figure 3: Configuring the flat file destination and defining the CSV output path.</div>
+  </div>
+</div>
+
+<div class="step">
+  <h2>Step 4: Browse and Name the CSV Output File</h2>
+  <p>
+    Choose the destination folder and save the exported reporting dataset as a CSV file, for example:
+    <code>C:\SSIS_Data\Duna_Insurance_Data.csv</code>. Then click <strong>Next</strong>. On the following screen,
+    choose <strong>Write a query to specify the data to transfer</strong>. This allows the project to export only the
+    transformed reporting fields required for Tableau analysis instead of exporting raw tables.
+  </p>
+  <div class="figure">
+    <img src="images/excel-step0060.png" alt="Browse CSV Output File">
+    <div class="caption">Figure 4: Selecting the CSV file location and defining the output name.</div>
+  </div>
+</div>
+
+<div class="step">
+  <h2>Step 5: Define the SQL Reporting Query</h2>
+  <p>
+    Instead of exporting raw tables, the project uses a SQL reporting query to join user, policy, claim,
+    invoice, and provider data into one Tableau-ready dataset.
+  </p>
+  <pre class="code-block"><code>SELECT
+    u.user_id,
+    u.name AS user_name,
+    u.gender,
+    u.city,
+    u.state,
+    p.policy_number,
+    p.premium_amount,
+    p.coverage_limit,
+    p.policy_status,
+    c.claim_id,
+    c.claim_date,
+    c.claim_amount,
+    c.status_Status AS claim_status,
+    pr.name AS provider_name,
+    i.invoice_id,
+    i.total_amount
+FROM dbo.Users u
+LEFT JOIN dbo.InsurancePolicy1 p
+    ON u.user_id = p.user_id
+LEFT JOIN dbo.Claim2 c
+    ON p.policy_id = c.policy_id
+   AND u.user_id = c.user_id
+LEFT JOIN dbo.Invoice i
+    ON c.claim_id = i.claim_id
+LEFT JOIN dbo.Provider1 pr
+    ON i.provider_id = pr.provider_id;</code></pre>
+</div>
+
+<div class="step">
+  <h2>Step 6: Validate the SQL Statement</h2>
+  <p>
+    The SQL query is parsed inside the wizard to confirm that the syntax is valid before running the export.
+  </p>
+  <div class="figure">
+    <img src="images/excel-step0061.png" alt="SQL Validation Screen">
+    <div class="caption">Figure 5: Validation confirming that the SQL query is valid.</div>
+  </div>
+</div>
+
+<div class="step">
+  <h2>Step 7: Configure Delimiters and Preview Data</h2>
+  <p>Configure the flat file export using standard CSV settings:</p>
+  <ul>
+    <li><strong>Row delimiter:</strong> {CR}{LF}</li>
+    <li><strong>Column delimiter:</strong> Comma (,)</li>
+  </ul>
+  <p>
+    Use the preview window to verify that all columns and rows appear correctly before continuing.
+  </p>
+  <div class="figure">
+    <img src="images/excel-step0062.png" alt="Preview Data">
+    <div class="caption">Figure 6: Preview of the transformed reporting dataset before export.</div>
+  </div>
+</div>
+
+<div class="step">
+  <h2>Step 8: Run the Export Immediately</h2>
+  <p>
+    On the Save and Run Package screen, select <strong>Run immediately</strong> and leave
+    <strong>Save SSIS Package</strong> unchecked. This is appropriate for a one-time academic export.
+  </p>
+  <div class="figure">
+    <img src="images/excel-step0063.png" alt="Complete the Wizard">
+    <div class="caption">Figure 7: Final review before executing the CSV export.</div>
+  </div>
+</div>
+
+<div class="step">
+  <h2>Step 9: Confirm Successful CSV Creation</h2>
+  <p>
+    After execution, verify that the wizard reports <strong>Success</strong> with no errors or warnings.
+    This confirms that the CSV file has been generated correctly.
+  </p>
+  <div class="figure">
+    <img src="images/excel-step0064.png" alt="Execution Success">
+    <div class="caption">Figure 8: Successful execution of the export workflow and creation of the CSV dataset.</div>
+  </div>
+</div>
+
+<div class="step">
+  <h2>Step 10: Transition to Tableau Public</h2>
+  <p>
+    After the CSV file was generated successfully, the project moved from SQL-based data preparation
+    into Tableau Public for worksheet and dashboard development. The exported file became the bridge
+    between SQL Server and the visualization layer.
+  </p>
+  <div class="figure">
+    <img src="images/excel-step0065.png" alt="Transition to Tableau Public">
+    <div class="caption">Figure 9: Tableau Public start page used to begin the visualization phase.</div>
+  </div>
+</div>
+
+<div class="note">
+  <strong>Professional Research Note:</strong>
+  This ETL-style workflow demonstrates how SQL-based transformation, flat file export, and Tableau Public visualization
+  can be combined to produce an end-to-end analytics solution when direct enterprise connectors are unavailable.
+</div>
+
+<div class="section-block">
+  <h2>11. Step-by-Step Practical Tableau Setup</h2>
+  <p>
+    After the CSV file was generated successfully, the project moved into the Tableau Public visualization phase.
+    The exported dataset became the source for worksheet development, dashboard construction, and business intelligence reporting.
+  </p>
+</div>
+
+<div class="step-card">
+  <span class="step-header">Step 1: Launch Tableau Public</span>
+  <p>Open Tableau Public to access the start page and initiate a new business intelligence project from scratch.</p>
+  <div class="fig-caption">Figure 13: Tableau Public Start Page</div>
+</div>
+<div class="figure">
+  <img src="images/excel-step0065.png" alt="Tableau Public Start Page">
+</div>
+
+<div class="step-card">
+  <span class="step-header">Step 2: Connect to the Exported CSV File</span>
+  <p>
+    Under "To a File," select <strong>Text file</strong>. Browse to the exported file
+    <code>C:\SSIS_Data\Duna_Insurance_Data.csv</code> and open it to define the Tableau data link.
+  </p>
+  <div class="fig-caption">Figure 14: CSV File Connection in Tableau Public</div>
+</div>
+<div class="figure">
+  <img src="images/excel-step0066.png" alt="CSV File Connection in Tableau Public">
+</div>
+
+<div class="step-card">
+  <span class="step-header">Step 3: Load the Dataset and Review the Data Source</span>
+  <p>
+    Once the CSV file is loaded, Tableau displays the imported dataset in the data source workspace,
+    allowing the project to confirm that the exported SQL reporting structure has been transferred successfully.
+  </p>
+  <div class="fig-caption">Figure 15: Data Source Import and Review</div>
+</div>
+<div class="figure">
+  <img src="images/excel-step0067.png" alt="Data Source Import and Review">
+</div>
+
+<div class="step-card">
+  <span class="step-header">Step 4: Validate Imported Fields</span>
+  <p>
+    Verify that <code>claim_amount</code>, <code>premium_amount</code>, <code>coverage_limit</code>, and
+    <code>total_amount</code> are recognized as measures, while <code>user_name</code>, <code>gender</code>,
+    <code>state</code>, <code>policy_status</code>, and <code>provider_name</code> are treated as dimensions.
+    Confirm that <code>claim_date</code> is recognized as a temporal field.
+  </p>
+  <div class="fig-caption">Figure 16: Field Validation and Data Preview</div>
+</div>
+<div class="figure">
+  <img src="images/excel-step0068.png" alt="Field Validation and Data Preview">
+</div>
+
+<section>
+  <h2>12. Building Tableau Reports Step-by-Step</h2>
+  <p>
+    Once the connection was validated, ten individual worksheets were developed to address the core operational
+    and financial reporting needs of the project.
+  </p>
+<div class="report-card">
+  <div class="report-card-head">Report 1: Total Claim Amount by User</div>
+  <div class="report-card-body">
+    
+    <!-- Key Section -->
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <span class="metric-title">Key Objective</span>
+        Identify the policyholders with the highest total reimbursement amounts by comparing the sum of claims submitted by each user.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Implementation</span>
+        Utilized a horizontal bar chart with <strong>SUM(Claim Amount)</strong> on Columns and <strong>User Name</strong> on Rows, supported by currency formatting and mark labels.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Importance</span>
+        Helps stakeholders recognize the users with the largest total claim values and supports reimbursement trend analysis.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Report Details -->
+    <div class="report-line">
+      <strong>Fields Used:</strong> <code>User Name</code> (Dimension), <code>Claim Amount</code> aggregated as <strong>SUM</strong>
+    </div>
+
+    <div class="report-line">
+      <strong>Professional Formatting Applied:</strong>
+      <ul>
+        <li><strong>Null Handling:</strong> Empty or null claim rows were excluded so that only users with valid total claim amounts were displayed.</li>
+        <li><strong>Typography:</strong> The chart title was formatted using a clean bold style, while user labels and data labels were adjusted for readability and consistency.</li>
+        <li><strong>Sorting:</strong> Bars were arranged in descending order so the user with the highest total claim amount appears first.</li>
+        <li><strong>Visual Cleanliness:</strong> A single teal color was applied to all bars, unnecessary clutter was reduced, and the worksheet view was adjusted for a balanced presentation.</li>
+      </ul>
+    </div>
+
+    <!-- Step-by-Step Build -->
+    <div class="build-path">
+      <strong>Step-by-Step Implementation:</strong>
+      <ol>
+        <li>
+          <strong>Rename the worksheet:</strong>
+          Open a new worksheet, right-click the sheet tab at the bottom, click <strong>Rename</strong>, and type <em>Total Claim Amount by User</em>.
+        </li>
+        <li>
+          <strong>Add the user field:</strong>
+          Drag <code>User Name</code> from the Data pane to the <strong>Rows</strong> shelf. This creates one row for each user in the dataset.
+        </li>
+        <li>
+          <strong>Add the claim amount field:</strong>
+          Drag <code>Claim Amount</code> to the <strong>Columns</strong> shelf.
+        </li>
+        <li>
+          <strong>Confirm the aggregation:</strong>
+          Make sure the pill appears as <strong>SUM(Claim Amount)</strong>. This ensures Tableau adds all claim amounts for each user instead of listing individual values.
+        </li>
+        <li>
+          <strong>Choose the bar chart view:</strong>
+          If Tableau does not automatically show horizontal bars, open <strong>Show Me</strong> and select the horizontal bar chart.
+        </li>
+        <li>
+          <strong>Remove null categories:</strong>
+          If null or empty rows appear, use the null indicator or apply a filter to exclude them so that only users with actual claim totals remain in the final chart.
+        </li>
+        <li>
+          <strong>Sort the chart:</strong>
+          Click the <strong>Sort Descending</strong> icon in the top toolbar so the largest total claim amount appears first. You can also right-click <code>User Name</code>, choose <strong>Sort</strong>, set <strong>Order</strong> to <em>Descending</em>, <strong>Sort By</strong> to <em>Field</em>, and sort using <strong>SUM(Claim Amount)</strong>.
+        </li>
+        <li>
+          <strong>Show the data labels:</strong>
+          In the <strong>Marks</strong> card, click <strong>Label</strong> and check <strong>Show mark labels</strong> so each bar displays its total amount.
+        </li>
+        <li>
+          <strong>Format the claim amount as currency:</strong>
+          Right-click <code>Claim Amount</code> in the Data pane, choose <strong>Default Properties</strong>, then <strong>Number Format</strong>, and select <strong>Currency</strong> so all values appear in monetary format.
+        </li>
+        <li>
+          <strong>Edit the chart title:</strong>
+          Double-click the worksheet title and change it to <em>Total Claim Amount by User</em>.
+        </li>
+        <li>
+          <strong>Format the worksheet:</strong>
+          Apply a consistent font style to the title, headers, and labels, and use a single professional bar color such as teal for a clean presentation.
+        </li>
+        <li>
+          <strong>Adjust the final view:</strong>
+          Change the worksheet size setting from <em>Standard</em> to <strong>Entire View</strong> or <strong>Fit Width</strong> so the chart uses the available space properly.
+        </li>
+        <li>
+          <strong>Capture the figure:</strong>
+          Once the chart is clean and readable, take the final screenshot and use it as <strong>Figure 18: Total Claim Amount by User Chart</strong>.
+        </li>
+      </ol>
+    </div>
+
+    <div class="report-line">
+      <strong>Observation:</strong>
+      The visualization clearly shows the highest reimbursement policyholders, with John Smith recording the largest total claim amount, followed by Michael Lee and Sarah Adams.
+    </div>
+
+    <div class="fig-caption">Figure 18: Total Claim Amount by User Chart</div>
+  </div>
+</div>
+
+<div class="figure">
+  <img src="images/excel-step0069.png" alt="Tableau horizontal bar chart showing total claim amount by user">
+</div>
+ <div class="report-card">
+  <div class="report-card-head">Report 2: Claim Status Distribution</div>
+  <div class="report-card-body">
+    
+    <!-- Key Section -->
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <span class="metric-title">Key Objective</span>
+        Provide a clear visual overview of <strong>Approved</strong> versus <strong>Pending</strong> claims to evaluate the current claim-processing distribution.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Implementation</span>
+        Utilized a horizontal bar chart with <strong>CNT(Claim Id)</strong> on Columns and <strong>Claim Status</strong> on Rows, supported by consistent worksheet formatting.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Importance</span>
+        Enables stakeholders to quickly compare completed claim approvals against claims still awaiting processing.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Report Details -->
+    <div class="report-line">
+      <strong>Fields Used:</strong> <code>claim_status</code> (Dimension), <code>claim_id</code> aggregated as <strong>COUNT</strong>
+    </div>
+
+    <div class="report-line">
+      <strong>Professional Formatting Applied:</strong>
+      <ul>
+        <li><strong>Null Handling:</strong> Null claim status values were excluded so that only meaningful categories were displayed.</li>
+        <li><strong>Typography:</strong> The chart title was formatted using a clean bold style, while data labels and headers were adjusted for readability and consistency.</li>
+        <li><strong>Sorting:</strong> Bars were arranged in descending order so the most frequent claim status appears first.</li>
+        <li><strong>Visual Cleanliness:</strong> A single green color was applied to all bars, unnecessary clutter was reduced, and the worksheet view was adjusted for a balanced presentation.</li>
+      </ul>
+    </div>
+
+    <!-- Step-by-Step Build -->
+    <div class="build-path">
+      <strong>Step-by-Step Implementation:</strong>
+      <ol>
+        <li>
+          <strong>Rename the worksheet:</strong>
+          Open a new worksheet, right-click the sheet tab at the bottom, click <strong>Rename</strong>, and type <em>Claim Status Distribution</em>.
+        </li>
+        <li>
+          <strong>Add the status field:</strong>
+          Drag <code>claim_status</code> from the Data pane to the <strong>Rows</strong> shelf. This creates one row for each claim status category.
+        </li>
+        <li>
+          <strong>Add the counting field:</strong>
+          Drag <code>claim_id</code> to the <strong>Columns</strong> shelf.
+        </li>
+        <li>
+          <strong>Convert the field to a count:</strong>
+          Click the <code>claim_id</code> pill on Columns and change it to <strong>COUNT(Claim Id)</strong>. This allows Tableau to count how many claims belong to each status instead of listing individual claim IDs.
+        </li>
+        <li>
+          <strong>Choose the bar chart view:</strong>
+          If Tableau does not automatically show bars, open <strong>Show Me</strong> and choose the horizontal bar chart, or keep the default bar chart if it already appears.
+        </li>
+        <li>
+          <strong>Remove null categories:</strong>
+          If a <em>Null</em> row appears, right-click the null category and exclude it, or use a filter so that only valid claim statuses are shown in the final chart.
+        </li>
+        <li>
+          <strong>Sort the chart:</strong>
+          Click the <strong>Sort Descending</strong> icon in the top toolbar so the largest status category appears first. You can also right-click <code>Claim Status</code>, choose <strong>Sort</strong>, set <strong>Order</strong> to <em>Descending</em>, <strong>Sort By</strong> to <em>Field</em>, and sort using <strong>COUNT(Claim Id)</strong>.
+        </li>
+        <li>
+          <strong>Show the data labels:</strong>
+          In the <strong>Marks</strong> card, click <strong>Label</strong> and check <strong>Show mark labels</strong> so each bar displays its count.
+        </li>
+        <li>
+          <strong>Edit the chart title:</strong>
+          Double-click the worksheet title and change it to <em>Claim Status Distribution</em>.
+        </li>
+        <li>
+          <strong>Format the worksheet:</strong>
+          Apply a consistent font style to the title, headers, and labels, and use a single professional bar color such as green or teal for a clean presentation.
+        </li>
+        <li>
+          <strong>Adjust the final view:</strong>
+          Change the worksheet size setting from <em>Standard</em> to <strong>Entire View</strong> or <strong>Fit Width</strong> so the chart uses the available space properly.
+        </li>
+        <li>
+          <strong>Capture the figure:</strong>
+          Once the chart is clean and readable, take the final screenshot and use it as <strong>Figure 19: Claim Status Distribution Chart</strong>.
+        </li>
+      </ol>
+    </div>
+
+    <div class="report-line">
+      <strong>Observation:</strong> 
+      The visualization shows that approved claims represent the majority of records, while pending claims make up a smaller portion of the total dataset.
+    </div>
+
+    <div class="fig-caption">Figure 19: Claim Status Distribution Chart</div>
+  </div>
+</div>
+
+<div class="figure">
+  <img src="images/excel-step0070.png" alt="Claim Status Distribution Chart">
+</div>
+  <div class="report-card">
+  <div class="report-card-head">Report 3: Provider Billing Summary</div>
+  <div class="report-card-body">
+    
+    <!-- Key Section -->
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <span class="metric-title">Key Objective</span>
+        Compare the total billed amounts submitted by healthcare providers in order to identify the providers with the highest overall billing values.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Implementation</span>
+        Utilized a horizontal bar chart with <strong>SUM(Total Amount)</strong> on Columns and <strong>Provider Name</strong> on Rows, supported by descending sort, currency formatting, and visible mark labels.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Importance</span>
+        Enables stakeholders to quickly identify high-billing providers and compare financial contribution levels across the provider network.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Report Details -->
+    <div class="report-line">
+      <strong>Fields Used:</strong> <code>Provider Name</code> (Dimension), <code>Total Amount</code> aggregated as <strong>SUM</strong>
+    </div>
+
+    <div class="report-line">
+      <strong>Professional Formatting Applied:</strong>
+      <ul>
+        <li><strong>Null Handling:</strong> Null provider records were removed so that only valid healthcare providers were displayed in the final chart.</li>
+        <li><strong>Typography:</strong> The chart title was updated to <em>Provider Billing Summary</em>, while provider labels and value labels were formatted for readability.</li>
+        <li><strong>Sorting:</strong> Bars were arranged in descending order so the provider with the highest total billing appears first.</li>
+        <li><strong>Visual Cleanliness:</strong> A single green color was applied to all bars, currency labels were shown on the chart, and the worksheet view was adjusted to present the chart clearly.</li>
+      </ul>
+    </div>
+
+    <!-- Step-by-Step Build -->
+    <div class="build-path">
+      <strong>Step-by-Step Implementation:</strong>
+      <ol>
+        <li>
+          <strong>Rename the worksheet:</strong>
+          Open a new worksheet, right-click the sheet tab at the bottom, click <strong>Rename</strong>, and type <em>Provider Billing Summary</em>.
+        </li>
+        <li>
+          <strong>Add the provider field:</strong>
+          Drag <code>Provider Name</code> from the Data pane to the <strong>Rows</strong> shelf. This creates one row for each healthcare provider in the dataset.
+        </li>
+        <li>
+          <strong>Add the billing amount field:</strong>
+          Drag <code>Total Amount</code> to the <strong>Columns</strong> shelf.
+        </li>
+        <li>
+          <strong>Confirm the aggregation:</strong>
+          Make sure the pill appears as <strong>SUM(Total Amount)</strong>. This ensures Tableau adds all billed amounts for each provider instead of displaying individual values.
+        </li>
+        <li>
+          <strong>Choose the bar chart view:</strong>
+          If Tableau does not automatically display horizontal bars, open <strong>Show Me</strong> and select the horizontal bar chart.
+        </li>
+        <li>
+          <strong>Remove null provider records:</strong>
+          If a null provider row appears, use the null indicator or apply a filter to exclude it so that only valid provider names remain in the final chart.
+        </li>
+        <li>
+          <strong>Sort the chart in descending order:</strong>
+          Click the <strong>Sort Descending</strong> icon in the toolbar, or right-click <code>Provider Name</code>, choose <strong>Sort</strong>, set <strong>Order</strong> to <em>Descending</em>, <strong>Sort By</strong> to <em>Field</em>, and sort using <strong>SUM(Total Amount)</strong>.
+        </li>
+        <li>
+          <strong>Show the data labels:</strong>
+          In the <strong>Marks</strong> card, click <strong>Label</strong> and check <strong>Show mark labels</strong> so each bar displays its total billed amount.
+        </li>
+        <li>
+          <strong>Format the total amount as currency:</strong>
+          Right-click <code>Total Amount</code> in the Data pane, choose <strong>Default Properties</strong>, then <strong>Number Format</strong>, and select <strong>Currency</strong> so all values appear in monetary format.
+        </li>
+        <li>
+          <strong>Edit the chart title:</strong>
+          Double-click the worksheet title and change it to <em>Provider Billing Summary</em>.
+        </li>
+        <li>
+          <strong>Format the worksheet:</strong>
+          Apply a consistent font style to the title, provider labels, and mark labels, and use a single professional bar color such as green for a clean presentation.
+        </li>
+        <li>
+          <strong>Adjust the final view:</strong>
+          Set the worksheet view to <strong>Entire View</strong> or <strong>Fit Width</strong> so the chart uses the available space properly.
+        </li>
+        <li>
+          <strong>Capture the figure:</strong>
+          Once the chart is clean and readable, take the final screenshot and use it as <strong>Figure 20: Provider Billing Summary Chart</strong>.
+        </li>
+      </ol>
+    </div>
+
+    <div class="report-line">
+      <strong>Observation:</strong>
+      The visualization shows that <strong>City</strong> recorded the highest total billed amount, followed by <strong>Silver Cross Clinic</strong> and <strong>Lakeside Hospital</strong>, indicating that these providers contributed the largest billing totals in the dataset.
+    </div>
+
+    <div class="fig-caption">Figure 20: Provider Billing Summary Chart</div>
+  </div>
+</div>
+
+<div class="figure">
+  <img src="images/excel-step0071.png" alt="Provider Billing Summary Chart">
+</div>
+ <div class="report-card">
+  <div class="report-card-head">Report 4: Claims Trend Over Time</div>
+  <div class="report-card-body">
+    
+    <!-- Key Section -->
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <span class="metric-title">Key Objective</span>
+        Visualize how total claim amounts change over time in order to identify monthly increases, declines, and peak activity periods.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Implementation</span>
+        Utilized a line chart with <strong>MONTH(Claim Date)</strong> on Columns and <strong>SUM(Claim Amount)</strong> on Rows, supported by currency formatting and visible point labels.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Importance</span>
+        Helps stakeholders monitor seasonal or monthly claim behavior and recognize periods of unusually high or low claim amounts.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Report Details -->
+    <div class="report-line">
+      <strong>Fields Used:</strong> <code>Claim Date</code> (Date Dimension set to <strong>Month</strong>), <code>Claim Amount</code> aggregated as <strong>SUM</strong>
+    </div>
+
+    <div class="report-line">
+      <strong>Professional Formatting Applied:</strong>
+      <ul>
+        <li><strong>Date Granularity:</strong> The date field was changed from yearly grouping to monthly grouping so the trend could be analyzed across months rather than broad year totals.</li>
+        <li><strong>Typography:</strong> The worksheet title was updated to <em>Claims Trend Over Time</em>, while axis labels and data labels were formatted for readability.</li>
+        <li><strong>Currency Formatting:</strong> Claim amounts were displayed using currency formatting to clearly communicate financial values.</li>
+        <li><strong>Visual Cleanliness:</strong> A line chart with markers was used to emphasize change over time, and the worksheet view was adjusted to present the trend clearly.</li>
+      </ul>
+    </div>
+
+    <!-- Step-by-Step Build -->
+    <div class="build-path">
+      <strong>Step-by-Step Implementation:</strong>
+      <ol>
+        <li>
+          <strong>Rename the worksheet:</strong>
+          Open a new worksheet, right-click the sheet tab at the bottom, click <strong>Rename</strong>, and type <em>Claims Trend Over Time</em>.
+        </li>
+        <li>
+          <strong>Add the date field:</strong>
+          Drag <code>Claim Date</code> from the Data pane to the <strong>Columns</strong> shelf.
+        </li>
+        <li>
+          <strong>Change the date level:</strong>
+          Click the dropdown on the <code>Claim Date</code> pill in Columns and change it from <strong>Year</strong> to <strong>Month</strong> so Tableau displays the trend by month.
+        </li>
+        <li>
+          <strong>Add the claim amount field:</strong>
+          Drag <code>Claim Amount</code> to the <strong>Rows</strong> shelf.
+        </li>
+        <li>
+          <strong>Confirm the aggregation:</strong>
+          Make sure the pill appears as <strong>SUM(Claim Amount)</strong>. This ensures Tableau adds all claim amounts for each month instead of displaying individual records.
+        </li>
+        <li>
+          <strong>Choose the line chart view:</strong>
+          If Tableau does not automatically show a line chart, open <strong>Show Me</strong> and select the <strong>Line</strong> chart.
+        </li>
+        <li>
+          <strong>Verify the timeline:</strong>
+          Confirm that the x-axis displays month names such as January, February, March, and later months in chronological order.
+        </li>
+        <li>
+          <strong>Show the data labels:</strong>
+          In the <strong>Marks</strong> card, click <strong>Label</strong> and check <strong>Show mark labels</strong> so each point on the line displays its corresponding claim amount.
+        </li>
+        <li>
+          <strong>Format claim amounts as currency:</strong>
+          Right-click <code>Claim Amount</code> in the Data pane, choose <strong>Default Properties</strong>, then <strong>Number Format</strong>, and select <strong>Currency</strong> so all values appear in monetary format.
+        </li>
+        <li>
+          <strong>Adjust the line appearance:</strong>
+          Use the <strong>Marks</strong> card to keep the line visible and, if needed, slightly increase the marker size so monthly values are easier to see.
+        </li>
+        <li>
+          <strong>Edit the chart title:</strong>
+          Double-click the worksheet title and change it to <em>Claims Trend Over Time</em>.
+        </li>
+        <li>
+          <strong>Format the worksheet:</strong>
+          Apply a consistent font style to the title, axes, and labels, and choose a line color that complements the report design while keeping the chart easy to read.
+        </li>
+        <li>
+          <strong>Adjust the final view:</strong>
+          Set the worksheet view to <strong>Entire View</strong> so the chart uses the available space properly and the monthly trend is clearly visible.
+        </li>
+        <li>
+          <strong>Capture the figure:</strong>
+          Once the chart is clean and readable, take the final screenshot and use it as <strong>Figure 21: Claims Trend Over Time Chart</strong>.
+        </li>
+      </ol>
+    </div>
+
+    <div class="report-line">
+      <strong>Observation:</strong>
+      The visualization shows noticeable fluctuations in claim amounts across the months, with the highest total occurring in <strong>July</strong> and lower totals appearing in months such as <strong>February</strong> and <strong>September</strong>.
+    </div>
+
+    <div class="fig-caption">Figure 21: Claims Trend Over Time Chart</div>
+  </div>
+</div>
+
+<div class="figure">
+  <img src="images/excel-step0072.png" alt="Claims Trend Over Time Chart">
+</div>
+
+ <div class="report-card">
+  <div class="report-card-head">Report 5: Claims by State</div>
+  <div class="report-card-body">
+    
+    <!-- Key Section -->
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <span class="metric-title">Key Objective</span>
+        Compare total claim amounts across states in order to identify which geographic areas contribute the highest claim values.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Implementation</span>
+        Utilized a horizontal bar chart with <strong>SUM(Claim Amount)</strong> on Columns and <strong>State</strong> on Rows, supported by descending sort, currency formatting, and visible mark labels.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Importance</span>
+        Helps stakeholders understand the geographic distribution of claim activity and identify the states with the highest financial claim totals.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Report Details -->
+    <div class="report-line">
+      <strong>Fields Used:</strong> <code>State</code> (Dimension), <code>Claim Amount</code> aggregated as <strong>SUM</strong>
+    </div>
+
+    <div class="report-line">
+      <strong>Professional Formatting Applied:</strong>
+      <ul>
+        <li><strong>Aggregation:</strong> Claim values were summarized using <strong>SUM(Claim Amount)</strong> so each state displays its total claim amount.</li>
+        <li><strong>Typography:</strong> The worksheet title was updated to <em>Claims by State</em>, while state labels and value labels were formatted for readability.</li>
+        <li><strong>Sorting:</strong> Bars were arranged in descending order so the state with the highest total claim amount appears first.</li>
+        <li><strong>Visual Cleanliness:</strong> A single blue color was applied to all bars, currency labels were shown directly on the chart, and the worksheet view was adjusted to present the comparison clearly.</li>
+      </ul>
+    </div>
+
+    <!-- Step-by-Step Build -->
+    <div class="build-path">
+      <strong>Step-by-Step Implementation:</strong>
+      <ol>
+        <li>
+          <strong>Rename the worksheet:</strong>
+          Open a new worksheet, right-click the sheet tab at the bottom, click <strong>Rename</strong>, and type <em>Claims by State</em>.
+        </li>
+        <li>
+          <strong>Add the state field:</strong>
+          Drag <code>State</code> from the Data pane to the <strong>Rows</strong> shelf. This creates one row for each state in the dataset.
+        </li>
+        <li>
+          <strong>Add the claim amount field:</strong>
+          Drag <code>Claim Amount</code> to the <strong>Columns</strong> shelf.
+        </li>
+        <li>
+          <strong>Confirm the aggregation:</strong>
+          Make sure the pill appears as <strong>SUM(Claim Amount)</strong>. This ensures Tableau adds all claim amounts for each state instead of displaying individual records.
+        </li>
+        <li>
+          <strong>Choose the bar chart view:</strong>
+          If Tableau does not automatically display horizontal bars, open <strong>Show Me</strong> and select the horizontal bar chart.
+        </li>
+        <li>
+          <strong>Sort the chart in descending order:</strong>
+          Click the <strong>Sort Descending</strong> icon in the toolbar, or right-click <code>State</code>, choose <strong>Sort</strong>, set <strong>Order</strong> to <em>Descending</em>, <strong>Sort By</strong> to <em>Field</em>, and sort using <strong>SUM(Claim Amount)</strong>.
+        </li>
+        <li>
+          <strong>Show the data labels:</strong>
+          In the <strong>Marks</strong> card, click <strong>Label</strong> and check <strong>Show mark labels</strong> so each bar displays its total claim amount.
+        </li>
+        <li>
+          <strong>Format claim amounts as currency:</strong>
+          Right-click <code>Claim Amount</code> in the Data pane, choose <strong>Default Properties</strong>, then <strong>Number Format</strong>, and select <strong>Currency</strong> so all values appear in monetary format.
+        </li>
+        <li>
+          <strong>Increase the state label size:</strong>
+          Right-click one of the state labels such as <code>MD</code>, choose <strong>Format</strong>, and adjust the <strong>Header</strong> font so the state abbreviations are easier to read.
+        </li>
+        <li>
+          <strong>Edit the chart title:</strong>
+          Double-click the worksheet title and change it to <em>Claims by State</em>.
+        </li>
+        <li>
+          <strong>Format the worksheet:</strong>
+          Apply a consistent font style to the title, state labels, and mark labels, and use a single professional bar color such as blue for a clear presentation.
+        </li>
+        <li>
+          <strong>Adjust the final view:</strong>
+          Set the worksheet view to <strong>Entire View</strong> or <strong>Fit Width</strong> so the chart uses the available space properly.
+        </li>
+        <li>
+          <strong>Capture the figure:</strong>
+          Once the chart is clean and readable, take the final screenshot and use it as <strong>Figure 22: Claims by State Chart</strong>.
+        </li>
+      </ol>
+    </div>
+
+    <div class="report-line">
+      <strong>Observation:</strong>
+      The visualization shows that <strong>MD</strong> recorded the highest total claim amount, followed by <strong>VA</strong>, while <strong>DC</strong> had the lowest total among the states shown.
+    </div>
+
+    <div class="fig-caption">Figure 22: Claims by State Chart</div>
+  </div>
+</div>
+
+<div class="figure">
+  <img src="images/excel-step0073.png" alt="Claims by State Chart">
+</div>
+
+ <div class="report-card">
+  <div class="report-card-head">Report 6: Premium Amount by Policy</div>
+  <div class="report-card-body">
+    
+    <!-- Key Section -->
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <span class="metric-title">Key Objective</span>
+        Compare premium amounts across insurance policies in order to identify which policy numbers have the highest premium values.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Implementation</span>
+        Utilized a horizontal bar chart with <strong>SUM(Premium Amount)</strong> on Columns and <strong>Policy Number</strong> on Rows, supported by descending sort and visible value labels.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Importance</span>
+        Helps stakeholders compare policy-level premium values and identify high-premium policies within the insurance dataset.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Report Details -->
+    <div class="report-line">
+      <strong>Fields Used:</strong> <code>Policy Number</code> (Dimension), <code>Premium Amount</code> aggregated as <strong>SUM</strong>
+    </div>
+
+    <div class="report-line">
+      <strong>Professional Formatting Applied:</strong>
+      <ul>
+        <li><strong>Aggregation:</strong> Premium values were summarized using <strong>SUM(Premium Amount)</strong> so each policy displays its total premium amount.</li>
+        <li><strong>Typography:</strong> The worksheet title was updated to <em>Premium Amount by Policy</em>, while policy labels and value labels were formatted for readability.</li>
+        <li><strong>Sorting:</strong> Bars were arranged in descending order so the policy with the highest premium amount appears first.</li>
+        <li><strong>Visual Cleanliness:</strong> A single gold color was applied to all bars, value labels were shown directly on the chart, and the worksheet view was adjusted to present the comparison clearly.</li>
+      </ul>
+    </div>
+
+    <!-- Step-by-Step Build -->
+    <div class="build-path">
+      <strong>Step-by-Step Implementation:</strong>
+      <ol>
+        <li>
+          <strong>Rename the worksheet:</strong>
+          Open a new worksheet, right-click the sheet tab at the bottom, click <strong>Rename</strong>, and type <em>Premium Amount by Policy</em>.
+        </li>
+        <li>
+          <strong>Add the policy field:</strong>
+          Drag <code>Policy Number</code> from the Data pane to the <strong>Rows</strong> shelf. This creates one row for each insurance policy in the dataset.
+        </li>
+        <li>
+          <strong>Add the premium amount field:</strong>
+          Drag <code>Premium Amount</code> to the <strong>Columns</strong> shelf.
+        </li>
+        <li>
+          <strong>Confirm the aggregation:</strong>
+          Make sure the pill appears as <strong>SUM(Premium Amount)</strong>. This ensures Tableau adds all premium values for each policy instead of displaying individual records.
+        </li>
+        <li>
+          <strong>Choose the bar chart view:</strong>
+          If Tableau does not automatically display horizontal bars, open <strong>Show Me</strong> and select the horizontal bar chart.
+        </li>
+        <li>
+          <strong>Sort the chart in descending order:</strong>
+          Click the <strong>Sort Descending</strong> icon in the toolbar, or right-click <code>Policy Number</code>, choose <strong>Sort</strong>, set <strong>Order</strong> to <em>Descending</em>, <strong>Sort By</strong> to <em>Field</em>, and sort using <strong>SUM(Premium Amount)</strong>.
+        </li>
+        <li>
+          <strong>Show the data labels:</strong>
+          In the <strong>Marks</strong> card, click <strong>Label</strong> and check <strong>Show mark labels</strong> so each bar displays its premium amount.
+        </li>
+        <li>
+          <strong>Format premium amounts:</strong>
+          Right-click <code>Premium Amount</code> in the Data pane, choose <strong>Default Properties</strong>, then <strong>Number Format</strong>, and select a suitable number or currency format depending on your reporting standard.
+        </li>
+        <li>
+          <strong>Edit the chart title:</strong>
+          Double-click the worksheet title and change it to <em>Premium Amount by Policy</em>.
+        </li>
+        <li>
+          <strong>Format the worksheet:</strong>
+          Apply a consistent font style to the title, policy labels, and mark labels, and use a single professional bar color such as gold for a clear presentation.
+        </li>
+        <li>
+          <strong>Adjust the final view:</strong>
+          Set the worksheet view to <strong>Entire View</strong> or <strong>Fit Width</strong> so the chart uses the available space properly.
+        </li>
+        <li>
+          <strong>Capture the figure:</strong>
+          Once the chart is clean and readable, take the final screenshot and use it as <strong>Figure 23: Premium Amount by Policy Chart</strong>.
+        </li>
+      </ol>
+    </div>
+
+    <div class="report-line">
+      <strong>Observation:</strong>
+      The visualization shows that <strong>POL001</strong> recorded the highest premium amount, followed by <strong>POL004</strong> and <strong>POL003</strong>, indicating that these policies carry the largest premium values in the dataset.
+    </div>
+
+    <div class="fig-caption">Figure 23: Premium Amount by Policy Chart</div>
+  </div>
+</div>
+
+<div class="figure">
+  <img src="images/excel-step0074.png" alt="Premium Amount by Policy Chart">
+</div>
+
+ <div class="report-card">
+  <div class="report-card-head">Report 7: Coverage Limit by Policy</div>
+  <div class="report-card-body">
+    
+    <!-- Key Section -->
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <span class="metric-title">Key Objective</span>
+        Compare coverage limits across insurance policies in order to identify which policy numbers provide the highest maximum protection amounts.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Implementation</span>
+        Utilized a horizontal bar chart with <strong>SUM(Coverage Limit)</strong> on Columns and <strong>Policy Number</strong> on Rows, supported by descending sort and visible value labels.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Importance</span>
+        Helps stakeholders evaluate how coverage levels vary by policy and identify policies with the largest insured limits.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Report Details -->
+    <div class="report-line">
+      <strong>Fields Used:</strong> <code>Policy Number</code> (Dimension), <code>Coverage Limit</code> aggregated as <strong>SUM</strong>
+    </div>
+
+    <div class="report-line">
+      <strong>Professional Formatting Applied:</strong>
+      <ul>
+        <li><strong>Aggregation:</strong> Coverage values were summarized using <strong>SUM(Coverage Limit)</strong> so each policy displays its total coverage limit value.</li>
+        <li><strong>Typography:</strong> The worksheet title was updated to <em>Coverage Limit by Policy</em>, while policy labels and value labels were formatted for readability.</li>
+        <li><strong>Sorting:</strong> Bars were arranged in descending order so the policy with the highest coverage limit appears first.</li>
+        <li><strong>Visual Cleanliness:</strong> A single green color was applied to all bars, value labels were shown directly on the chart, and the worksheet view was adjusted to present the comparison clearly.</li>
+      </ul>
+    </div>
+
+    <!-- Step-by-Step Build -->
+    <div class="build-path">
+      <strong>Step-by-Step Implementation:</strong>
+      <ol>
+        <li>
+          <strong>Rename the worksheet:</strong>
+          Open a new worksheet, right-click the sheet tab at the bottom, click <strong>Rename</strong>, and type <em>Coverage Limit by Policy</em>.
+        </li>
+        <li>
+          <strong>Add the policy field:</strong>
+          Drag <code>Policy Number</code> from the Data pane to the <strong>Rows</strong> shelf. This creates one row for each insurance policy in the dataset.
+        </li>
+        <li>
+          <strong>Add the coverage limit field:</strong>
+          Drag <code>Coverage Limit</code> to the <strong>Columns</strong> shelf.
+        </li>
+        <li>
+          <strong>Confirm the aggregation:</strong>
+          Make sure the pill appears as <strong>SUM(Coverage Limit)</strong>. This ensures Tableau adds all coverage values for each policy instead of displaying individual records.
+        </li>
+        <li>
+          <strong>Choose the bar chart view:</strong>
+          If Tableau does not automatically display horizontal bars, open <strong>Show Me</strong> and select the horizontal bar chart.
+        </li>
+        <li>
+          <strong>Sort the chart in descending order:</strong>
+          Click the <strong>Sort Descending</strong> icon in the toolbar, or right-click <code>Policy Number</code>, choose <strong>Sort</strong>, set <strong>Order</strong> to <em>Descending</em>, <strong>Sort By</strong> to <em>Field</em>, and sort using <strong>SUM(Coverage Limit)</strong>.
+        </li>
+        <li>
+          <strong>Show the data labels:</strong>
+          In the <strong>Marks</strong> card, click <strong>Label</strong> and check <strong>Show mark labels</strong> so each bar displays its coverage limit value.
+        </li>
+        <li>
+          <strong>Format the numbers:</strong>
+          Right-click <code>Coverage Limit</code> in the Data pane, choose <strong>Default Properties</strong>, then <strong>Number Format</strong>, and select a number format with comma separators so large values such as 200,000 and 150,000 are easy to read.
+        </li>
+        <li>
+          <strong>Edit the chart title:</strong>
+          Double-click the worksheet title and change it to <em>Coverage Limit by Policy</em>.
+        </li>
+        <li>
+          <strong>Format the worksheet:</strong>
+          Apply a consistent font style to the title, policy labels, and mark labels, and use a single professional bar color such as green for a clear presentation.
+        </li>
+        <li>
+          <strong>Adjust the final view:</strong>
+          Set the worksheet view to <strong>Entire View</strong> or <strong>Fit Width</strong> so the chart uses the available space properly.
+        </li>
+        <li>
+          <strong>Capture the figure:</strong>
+          Once the chart is clean and readable, take the final screenshot and use it as <strong>Figure 24: Coverage Limit by Policy Chart</strong>.
+        </li>
+      </ol>
+    </div>
+
+    <div class="report-line">
+      <strong>Observation:</strong>
+      The visualization shows that <strong>POL001</strong> recorded the highest coverage limit, followed by <strong>POL004</strong>, while several other policies maintained moderate or lower coverage levels in comparison.
+    </div>
+
+    <div class="fig-caption">Figure 24: Coverage Limit by Policy Chart</div>
+  </div>
+</div>
+
+<div class="figure">
+  <img src="images/excel-step0075.png" alt="Coverage Limit by Policy Chart">
+</div>
+
+ <div class="report-card">
+  <div class="report-card-head">Report 8: Invoice Amount by Provider</div>
+  <div class="report-card-body">
+    
+    <!-- Key Section -->
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <span class="metric-title">Key Objective</span>
+        Evaluate total invoice amounts across healthcare providers in order to identify which providers generate the highest billing values.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Implementation</span>
+        Utilized a horizontal bar chart with <strong>SUM(Total Amount)</strong> on Columns and <strong>Provider Name</strong> on Rows, supported by descending sort, currency formatting, and visible value labels.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Importance</span>
+        Helps stakeholders compare provider-level invoice performance and determine which providers contribute the largest invoice totals.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Report Details -->
+    <div class="report-line">
+      <strong>Fields Used:</strong> <code>Provider Name</code> (Dimension), <code>Total Amount</code> aggregated as <strong>SUM</strong>
+    </div>
+
+    <div class="report-line">
+      <strong>Professional Formatting Applied:</strong>
+      <ul>
+        <li><strong>Aggregation:</strong> Invoice values were summarized using <strong>SUM(Total Amount)</strong> so each provider displays its total invoice amount.</li>
+        <li><strong>Typography:</strong> The worksheet title was updated to <em>Invoice Amount by Provider</em>, while provider labels and value labels were formatted for readability.</li>
+        <li><strong>Sorting:</strong> Bars were arranged in descending order so the provider with the highest invoice amount appears first.</li>
+        <li><strong>Visual Cleanliness:</strong> A single purple color was applied to all bars, currency labels were shown directly on the chart, and the worksheet view was adjusted to present the comparison clearly.</li>
+      </ul>
+    </div>
+
+    <!-- Step-by-Step Build -->
+    <div class="build-path">
+      <strong>Step-by-Step Implementation:</strong>
+      <ol>
+        <li>
+          <strong>Rename the worksheet:</strong>
+          Open a new worksheet, right-click the sheet tab at the bottom, click <strong>Rename</strong>, and type <em>Invoice Amount by Provider</em>.
+        </li>
+        <li>
+          <strong>Add the provider field:</strong>
+          Drag <code>Provider Name</code> from the Data pane to the <strong>Rows</strong> shelf. This creates one row for each healthcare provider in the dataset.
+        </li>
+        <li>
+          <strong>Add the invoice amount field:</strong>
+          Drag <code>Total Amount</code> to the <strong>Columns</strong> shelf.
+        </li>
+        <li>
+          <strong>Confirm the aggregation:</strong>
+          Make sure the pill appears as <strong>SUM(Total Amount)</strong>. This ensures Tableau adds all invoice values for each provider instead of displaying individual records.
+        </li>
+        <li>
+          <strong>Choose the bar chart view:</strong>
+          If Tableau does not automatically display horizontal bars, open <strong>Show Me</strong> and select the horizontal bar chart.
+        </li>
+        <li>
+          <strong>Sort the chart in descending order:</strong>
+          Click the <strong>Sort Descending</strong> icon in the toolbar, or right-click <code>Provider Name</code>, choose <strong>Sort</strong>, set <strong>Order</strong> to <em>Descending</em>, <strong>Sort By</strong> to <em>Field</em>, and sort using <strong>SUM(Total Amount)</strong>.
+        </li>
+        <li>
+          <strong>Show the data labels:</strong>
+          In the <strong>Marks</strong> card, click <strong>Label</strong> and check <strong>Show mark labels</strong> so each bar displays its invoice amount.
+        </li>
+        <li>
+          <strong>Format invoice amounts as currency:</strong>
+          Right-click <code>Total Amount</code> in the Data pane, choose <strong>Default Properties</strong>, then <strong>Number Format</strong>, and select <strong>Currency</strong> so all values appear in monetary format.
+        </li>
+        <li>
+          <strong>Edit the chart title:</strong>
+          Double-click the worksheet title and change it to <em>Invoice Amount by Provider</em>.
+        </li>
+        <li>
+          <strong>Format the worksheet:</strong>
+          Apply a consistent font style to the title, provider labels, and mark labels, and use a single professional bar color such as purple for a clear presentation.
+        </li>
+        <li>
+          <strong>Adjust the final view:</strong>
+          Set the worksheet view to <strong>Entire View</strong> or <strong>Fit Width</strong> so the chart uses the available space properly.
+        </li>
+        <li>
+          <strong>Capture the figure:</strong>
+          Once the chart is clean and readable, take the final screenshot and use it as <strong>Figure 25: Invoice Amount by Provider Chart</strong>.
+        </li>
+      </ol>
+    </div>
+
+    <div class="report-line">
+      <strong>Observation:</strong>
+      The visualization shows that <strong>City</strong> recorded the highest invoice amount, followed by <strong>Silver Cross Clinic</strong> and <strong>Lakeside Hospital</strong>, indicating that these providers generated the largest invoice totals in the dataset.
+    </div>
+
+    <div class="fig-caption">Figure 25: Invoice Amount by Provider Chart</div>
+  </div>
+</div>
+
+<div class="figure">
+  <img src="images/excel-step0076.png" alt="Invoice Amount by Provider Chart">
+</div>
+
+  <div class="report-card">
+  <div class="report-card-head">Report 9: Claim Amount by Gender</div>
+  <div class="report-card-body">
+    
+    <!-- Key Section -->
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <span class="metric-title">Key Objective</span>
+        Compare total claim amounts by gender in order to identify demographic differences in claim activity within the dataset.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Implementation</span>
+        Utilized a horizontal bar chart with <strong>SUM(Claim Amount)</strong> on Columns and <strong>Gender</strong> on Rows, supported by visible value labels and currency formatting.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Importance</span>
+        Helps stakeholders identify demographic patterns in claim behavior and understand how total claim amounts differ between gender groups.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Report Details -->
+    <div class="report-line">
+      <strong>Fields Used:</strong> <code>Gender</code> (Dimension), <code>Claim Amount</code> aggregated as <strong>SUM</strong>
+    </div>
+
+    <div class="report-line">
+      <strong>Professional Formatting Applied:</strong>
+      <ul>
+        <li><strong>Aggregation:</strong> Claim values were summarized using <strong>SUM(Claim Amount)</strong> so each gender category displays its total claim amount.</li>
+        <li><strong>Typography:</strong> The worksheet title was updated to <em>Claim Amount by Gender</em>, while category labels and value labels were formatted for readability.</li>
+        <li><strong>Currency Formatting:</strong> Claim amounts were displayed using currency formatting so the values are clearly presented as monetary totals.</li>
+        <li><strong>Visual Cleanliness:</strong> A single blue color was applied to all bars, value labels were shown directly on the chart, and the worksheet view was adjusted to present the comparison clearly.</li>
+      </ul>
+    </div>
+
+    <!-- Step-by-Step Build -->
+    <div class="build-path">
+      <strong>Step-by-Step Implementation:</strong>
+      <ol>
+        <li>
+          <strong>Rename the worksheet:</strong>
+          Open a new worksheet, right-click the sheet tab at the bottom, click <strong>Rename</strong>, and type <em>Claim Amount by Gender</em>.
+        </li>
+        <li>
+          <strong>Add the gender field:</strong>
+          Drag <code>Gender</code> from the Data pane to the <strong>Rows</strong> shelf. This creates one row for each gender category in the dataset.
+        </li>
+        <li>
+          <strong>Add the claim amount field:</strong>
+          Drag <code>Claim Amount</code> to the <strong>Columns</strong> shelf.
+        </li>
+        <li>
+          <strong>Confirm the aggregation:</strong>
+          Make sure the pill appears as <strong>SUM(Claim Amount)</strong>. This ensures Tableau adds all claim amounts for each gender instead of displaying individual records.
+        </li>
+        <li>
+          <strong>Choose the bar chart view:</strong>
+          If Tableau does not automatically display horizontal bars, open <strong>Show Me</strong> and select the horizontal bar chart.
+        </li>
+        <li>
+          <strong>Show the data labels:</strong>
+          In the <strong>Marks</strong> card, click <strong>Label</strong> and check <strong>Show mark labels</strong> so each bar displays its total claim amount.
+        </li>
+        <li>
+          <strong>Format claim amounts as currency:</strong>
+          Right-click <code>Claim Amount</code> in the Data pane, choose <strong>Default Properties</strong>, then <strong>Number Format</strong>, and select <strong>Currency</strong> so all values appear in monetary format.
+        </li>
+        <li>
+          <strong>Edit the chart title:</strong>
+          Double-click the worksheet title and change it to <em>Claim Amount by Gender</em>.
+        </li>
+        <li>
+          <strong>Format the worksheet:</strong>
+          Apply a consistent font style to the title, gender labels, and mark labels, and use a single professional bar color such as blue for a clear presentation.
+        </li>
+        <li>
+          <strong>Adjust the final view:</strong>
+          Set the worksheet view to <strong>Entire View</strong> or <strong>Fit Width</strong> so the chart uses the available space properly.
+        </li>
+        <li>
+          <strong>Capture the figure:</strong>
+          Once the chart is clean and readable, take the final screenshot and use it as <strong>Figure 26: Claim Amount by Gender Chart</strong>.
+        </li>
+      </ol>
+    </div>
+
+    <div class="report-line">
+      <strong>Observation:</strong>
+      The visualization shows that <strong>Male</strong> policyholders recorded a higher total claim amount than <strong>Female</strong> policyholders, indicating a noticeable difference in aggregate claim value between the two gender groups.
+    </div>
+
+    <div class="fig-caption">Figure 26: Claim Amount by Gender Chart</div>
+  </div>
+</div>
+
+<div class="figure">
+  <img src="images/excel-step0077.png" alt="Claim Amount by Gender Chart">
+</div>
+
+ <div class="report-card">
+  <div class="report-card-head">Report 10: Policy Status Summary</div>
+  <div class="report-card-body">
+    
+    <!-- Key Section -->
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <span class="metric-title">Key Objective</span>
+        Summarize the number of insurance policies by status in order to distinguish how many policies are currently active versus expired.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Implementation</span>
+        Utilized a horizontal bar chart with <strong>CNT(Policy Number)</strong> on Columns and <strong>Policy Status</strong> on Rows, supported by visible count labels for direct comparison.
+      </div>
+      <div class="metric-box">
+        <span class="metric-title">Importance</span>
+        Helps stakeholders monitor policy lifecycle distribution and quickly understand the balance between active and expired policies in the dataset.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Report Details -->
+    <div class="report-line">
+      <strong>Fields Used:</strong> <code>Policy Status</code> (Dimension), <code>Policy Number</code> aggregated as <strong>COUNT</strong>
+    </div>
+
+    <div class="report-line">
+      <strong>Professional Formatting Applied:</strong>
+      <ul>
+        <li><strong>Aggregation:</strong> Policy records were summarized using <strong>CNT(Policy Number)</strong> so each status category displays the number of policies assigned to it.</li>
+        <li><strong>Typography:</strong> The worksheet title was updated to <em>Policy Status Summary</em>, while category labels and count labels were formatted for readability.</li>
+        <li><strong>Clarity:</strong> A horizontal bar chart was used because it provides a simple and effective comparison between the two status groups.</li>
+        <li><strong>Visual Cleanliness:</strong> The worksheet view was adjusted to present the bars clearly, and value labels were shown directly on the chart for immediate interpretation.</li>
+      </ul>
+    </div>
+
+    <!-- Step-by-Step Build -->
+    <div class="build-path">
+      <strong>Step-by-Step Implementation:</strong>
+      <ol>
+        <li>
+          <strong>Rename the worksheet:</strong>
+          Open a new worksheet, right-click the sheet tab at the bottom, click <strong>Rename</strong>, and type <em>Policy Status Summary</em>.
+        </li>
+        <li>
+          <strong>Clear the worksheet if needed:</strong>
+          If any existing fields are already placed on Rows, Columns, Marks, or Filters from a previous attempt, remove them first so you begin with a clean worksheet.
+        </li>
+        <li>
+          <strong>Add the policy status field:</strong>
+          Drag <code>Policy Status</code> from the Data pane to the <strong>Rows</strong> shelf. This creates one row for each status category, such as <em>Active</em> and <em>Expired</em>.
+        </li>
+        <li>
+          <strong>Add the policy number field:</strong>
+          Drag <code>Policy Number</code> to the <strong>Columns</strong> shelf.
+        </li>
+        <li>
+          <strong>Change the aggregation to count:</strong>
+          Click the dropdown on the <code>Policy Number</code> pill in Columns, choose <strong>Measure</strong>, and then select <strong>Count</strong>. The pill should appear as <strong>CNT(Policy Number)</strong>.
+        </li>
+        <li>
+          <strong>Choose the bar chart view:</strong>
+          If Tableau does not automatically display horizontal bars, open <strong>Show Me</strong> and select the horizontal bar chart.
+        </li>
+        <li>
+          <strong>Show the count labels:</strong>
+          In the <strong>Marks</strong> card, click <strong>Label</strong> and check <strong>Show mark labels</strong> so each bar displays its total count.
+        </li>
+        <li>
+          <strong>Optionally apply color by status:</strong>
+          Drag <code>Policy Status</code> to <strong>Color</strong> on the Marks card if you want each status category to use a different color for easier distinction.
+        </li>
+        <li>
+          <strong>Edit the chart title:</strong>
+          Double-click the worksheet title and change it to <em>Policy Status Summary</em>.
+        </li>
+        <li>
+          <strong>Format the worksheet:</strong>
+          Apply a consistent font style to the title, category labels, and count labels, and keep the layout clean so the difference between statuses is easy to read.
+        </li>
+        <li>
+          <strong>Adjust the final view:</strong>
+          Set the worksheet view to <strong>Entire View</strong> so the chart uses the available space properly.
+        </li>
+        <li>
+          <strong>Capture the figure:</strong>
+          Once the chart is clean and readable, take the final screenshot and use it as <strong>Figure 27: Policy Status Summary Chart</strong>.
+        </li>
+      </ol>
+    </div>
+
+    <div class="report-line">
+      <strong>Observation:</strong>
+      The visualization shows that the number of <strong>Active</strong> policies is substantially higher than the number of <strong>Expired</strong> policies, indicating that most policies in the dataset remain currently in force.
+    </div>
+
+    <div class="fig-caption">Figure 27: Policy Status Summary Chart</div>
+  </div>
+</div>
+
+<div class="figure">
+  <img src="images/excel-step0078.png" alt="Policy Status Summary Chart">
+</div>
+</section>
+
+<section>
+  <h2>13. Building Tableau Dashboards</h2>
+
+  <div class="dash-container">
+    <h4 class="dash-title">13.1 Dashboard 1: Claims and Policy Performance</h4>
+
+    <div class="report-line">
+      <strong>Components:</strong> Report 1 (<code>Claim Status Distribution</code>), Report 2 (<code>Provider Billing Summary</code>), Report 6 (<code>Premium Amount by Policy</code>), and Report 7 (<code>Coverage Limit by Policy</code>).
+    </div>
+
+    <div class="report-line">
+      <strong>Purpose:</strong> To provide an executive summary of policyholder activity and policy-level financial exposure by combining claim status patterns, provider billing totals, premium amounts, and coverage limits into one dashboard view.
+    </div>
+
+    <div class="report-line">
+      <strong>Dashboard Design:</strong>
+      A tiled <strong>2 × 2 layout</strong> was used to organize the four completed worksheets into a single analytical interface. The top row presents operational claim activity and provider payment behavior, while the bottom row focuses on policy-level financial measures such as premium amount and coverage limit.
+    </div>
+
+    <div class="report-line">
+      <strong>Implementation Steps:</strong>
+      <ol>
+        <li>Create a new dashboard in Tableau and rename it <em>Claims and Policy Performance</em>.</li>
+        <li>Set the dashboard size to a larger display-friendly range so all four views remain readable.</li>
+        <li>Drag <code>Claim Status Distribution</code> into the dashboard and position it in the <strong>top-left</strong>.</li>
+        <li>Drag <code>Provider Billing Summary</code> into the dashboard and position it in the <strong>top-right</strong>.</li>
+        <li>Drag <code>Premium Amount by Policy</code> into the dashboard and position it in the <strong>bottom-left</strong>.</li>
+        <li>Drag <code>Coverage Limit by Policy</code> into the dashboard and position it in the <strong>bottom-right</strong>.</li>
+        <li>Adjust the tiled layout so chart titles, bars, labels, and axes are clearly visible without overlap.</li>
+        <li>Review the final arrangement and capture the completed dashboard as <strong>Figure 28: Dashboard 1 Interface</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="report-line">
+      <strong>Key Insight:</strong>
+      This dashboard shows that approved claims dominate claim activity, provider billing is concentrated among a small number of providers, and policy-level financial exposure varies significantly across policies when comparing premium amounts and coverage limits.
+    </div>
+
+    <div class="fig-caption">Figure 28: Dashboard 1 Interface</div>
+  </div>
+
+  <div class="figure">
+    <img src="images/excel-step0079.png" alt="Dashboard 1 Interface">
+  </div>
+</section>
+
+  <div class="dash-container">
+  <h4 class="dash-title">13.2 Dashboard 2: Provider and Financial Reporting</h4>
+
+  <div class="report-line">
+    <strong>Components:</strong> Report 3 (<code>Claims Trend Over Time</code>), Report 8 (<code>Invoice Amount by Provider</code>), and Report 10 (<code>Policy Status Summary</code>).
+  </div>
+
+  <div class="report-line">
+    <strong>Purpose:</strong> To provide oversight of healthcare provider billing activity and policy health categories by combining claim trends over time, provider invoice totals, and policy status distribution into one dashboard view.
+  </div>
+
+  <div class="report-line">
+    <strong>Dashboard Design:</strong>
+    A tiled dashboard layout was used to combine three completed worksheets into a single reporting interface. The top section presents the claims trend over time, while the bottom section compares invoice amounts by provider and summarizes policy status categories for financial and operational monitoring.
+  </div>
+
+  <div class="report-line">
+    <strong>Implementation Steps:</strong>
+    <ol>
+      <li>Create a new dashboard in Tableau and rename it <em>Provider and Financial Reporting</em>.</li>
+      <li>Set the dashboard size to a readable desktop-friendly layout.</li>
+      <li>Keep the layout mode in <strong>Tiled</strong> for easier placement and alignment of views.</li>
+      <li>Drag <code>Claims Trend Over Time</code> into the dashboard and place it in the <strong>top section</strong>.</li>
+      <li>Drag <code>Invoice Amount by Provider</code> into the dashboard and place it in the <strong>bottom-left</strong> section.</li>
+      <li>Drag <code>Policy Status Summary</code> into the dashboard and place it in the <strong>bottom-right</strong> section.</li>
+      <li>Adjust the tiled layout so titles, labels, axes, and chart values remain clearly visible and balanced across the dashboard.</li>
+      <li>Review the completed dashboard and capture it as <strong>Figure 29: Dashboard 2 Interface</strong>.</li>
+    </ol>
+  </div>
+
+   <div class="report-line">
+    <strong>Key Insight:</strong>
+    This dashboard shows the monthly claim amount trend, highlights invoice concentration among healthcare providers, and summarizes policy health categories by comparing active and expired policies in one integrated financial reporting view.
+  </div>
+
+  <div class="fig-caption">Figure 29: Dashboard 2 Interface</div>
+</div>
+
+<div class="figure">
+  <img src="images/excel-step0080.png" alt="Dashboard 2 Interface">
+</div>
+
+<div class="dash-container">
+  <h4 class="dash-title">13.3 Dashboard 3: Trends and Demographic Analysis</h4>
+
+  <div class="report-line">
+    <strong>Components:</strong> Report 4 (<code>Claims Trend Over Time</code>), Report 5 (<code>Claims by State</code>), and Report 9 (<code>Claim Amount by Gender</code>).
+  </div>
+
+  <div class="report-line">
+    <strong>Purpose:</strong> To support analysis of temporal, geographic, and demographic healthcare utilization by combining claim trends over time, state-level claim totals, and gender-based claim amount comparisons in one dashboard.
+  </div>
+
+  <div class="report-line">
+    <strong>Dashboard Design:</strong>
+    A tiled dashboard layout was used to combine three completed worksheets into a single analytical interface. The top section presents the claim trend over time, while the bottom section compares claim activity by state and by gender to support broader utilization analysis.
+  </div>
+
+  <div class="report-line">
+    <strong>Implementation Steps:</strong>
+    <ol>
+      <li>Create a new dashboard in Tableau and rename it <em>Trends and Demographic Analysis</em>.</li>
+      <li>Set the dashboard size to a readable desktop-friendly layout.</li>
+      <li>Keep the layout mode in <strong>Tiled</strong> for simpler placement and structured alignment of the views.</li>
+      <li>Drag <code>Claims Trend Over Time</code> into the dashboard and place it in the <strong>top section</strong>.</li>
+      <li>Drag <code>Claims by State</code> into the dashboard and place it in the <strong>bottom-left</strong> section.</li>
+      <li>Drag <code>Claim Amount by Gender</code> into the dashboard and place it in the <strong>bottom-right</strong> section.</li>
+      <li>Adjust the dashboard so chart titles, labels, values, and axis markers remain clearly visible and balanced.</li>
+      <li>Review the completed arrangement and capture it as <strong>Figure 30: Dashboard 3 Interface</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="report-line">
+    <strong>Key Insight:</strong>
+    This dashboard reveals how claim amounts change over time, identifies the states contributing the highest claim totals, and compares healthcare utilization by gender, creating a combined temporal, geographic, and demographic analysis view.
+  </div>
+
+  <div class="fig-caption">Figure 30: Dashboard 3 Interface</div>
+</div>
+
+<div class="figure">
+  <img src="images/excel-step0081.png" alt="Dashboard 3 Interface">
+</div>
+</section>
+
+<section>
+  <h2>14. Practical Value of Tableau Integration</h2>
+  <p>
+    By transforming raw SQL Server output into an interactive Tableau-based reporting environment, this project demonstrates the practical value of business intelligence integration in healthcare insurance analytics. The reporting workflow connects structured database preparation, CSV export, worksheet creation, and dashboard design into a complete analytical pipeline.
+  </p>
+  <p>
+    This integration improves the ability to monitor <strong>financial exposure</strong>, <strong>provider billing behavior</strong>, <strong>policy performance</strong>, <strong>claim activity trends</strong>, and <strong>demographic utilization patterns</strong> in a visually accessible format. Instead of relying only on raw tables or query outputs, decision-makers can interpret trends, compare categories, and identify high-risk or high-cost segments more efficiently.
+  </p>
+  <p>
+    In practical terms, Tableau transforms the project from a database implementation into a usable decision-support system. It enables executives, analysts, and operational users to move from static stored data toward interactive performance monitoring, helping the platform function as both a secure data repository and a business intelligence asset.
+  </p>
+</section>
+
+<section>
+  <h2>15. Conclusion</h2>
+  <p>
+    The Tableau implementation successfully extends the DunaHealthCareInsurance project beyond relational database design into full reporting and dashboard-based analytics. By preparing the reporting structure in SQL Server, exporting the finalized dataset to CSV, and importing that dataset into Tableau Public, the project demonstrates an end-to-end workflow for modern healthcare insurance reporting.
+  </p>
+  <p>
+    The completed worksheets provided focused views of claims, policy exposure, provider billing, state-level comparisons, and demographic utilization. These reports were then consolidated into three dashboards that support executive monitoring, provider-focused financial reporting, and trend-based demographic analysis.
+  </p>
+  <p>
+    Overall, the project shows readiness for real-world business intelligence practice by combining secure data storage, structured reporting logic, and user-friendly visual analytics. It demonstrates how healthcare insurance data can be transformed into actionable insights that support financial oversight, operational awareness, and strategic planning.
+  </p>
+</section>
+
+<footer>
+  &copy; 2026 DunaHealthCareInsurance Project | SQL Server, CSV Export, Tableau Public Integration
+</footer>
+
+</body>
+</html>
+<section>
+  <h2>14. Practical Value of Tableau Integration</h2>
+  <p>
+    The integration of Tableau Public into the DunaHealthCareInsurance project demonstrates how a well-structured SQL Server database can be extended into a practical business intelligence solution. Rather than limiting analysis to raw query outputs, tables, or CSV files, the project transforms prepared healthcare insurance data into interactive visual reports and dashboards that support clearer interpretation and more effective analytical review.
+  </p>
+  <p>
+    Through the completed worksheets and dashboards, the project now supports the monitoring of <strong>claim activity</strong>, <strong>provider billing behavior</strong>, <strong>policy financial exposure</strong>, <strong>state-level claim distribution</strong>, and <strong>demographic healthcare utilization</strong>. This makes the overall system more valuable not only as a database solution, but also as a reporting and decision-support environment for business analysis.
+  </p>
+  <p>
+    From a practical perspective, Tableau adds an important BI layer to the project by converting structured data into visual insight. It enables users to identify trends, compare categories, and evaluate financial and operational performance more efficiently, which is essential for modern reporting and strategic decision-making.
+  </p>
+</section>
+
+<section>
+  <h2>15. Conclusion</h2>
+  <p>
+    This Tableau implementation successfully extends the DunaHealthCareInsurance project from relational database development into a complete reporting and dashboard-based analytics solution. By preparing the reporting logic in SQL Server, exporting the finalized dataset to CSV format, and importing it into Tableau Public for worksheet and dashboard development, the project demonstrates a full end-to-end workflow for business intelligence implementation.
+  </p>
+  <p>
+    The completed worksheets provided focused views of claims, provider billing, policy exposure, invoice totals, geographic claim patterns, and demographic analysis. These visual reports were then consolidated into three dashboards designed to support executive monitoring, provider-focused financial reporting, and temporal, geographic, and demographic healthcare analysis.
+  </p>
+  <p>
+    Overall, this project confirms the value of combining strong database design with modern BI tools. It shows how healthcare insurance data can be transformed into clear, meaningful, and actionable reporting outputs that support monitoring, performance evaluation, and data-driven decision-making.
+  </p>
+</section>
+
+<section class="project-note">
+  <h2>16. Note to Viewers and Professional Availability</h2>
+  <p>
+    <strong>Attention:</strong> This project represents the business intelligence implementation of the DunaHealthCareInsurance system using <strong>Tableau Public</strong> for worksheet design, dashboard development, and visual reporting.
+  </p>
+  <p>
+    In earlier work, I also presented a <strong>Bank Mortgage</strong> project developed with <strong>SSRS (SQL Server Reporting Services)</strong>, which focused on structured reporting in a different BI environment. This Tableau project continues that progression by showing a more interactive and dashboard-oriented approach to business intelligence.
+  </p>
+  <p>
+    The next upcoming project in this series will introduce <strong>Power BI</strong>, where I plan to provide another practical and step-by-step implementation using a more advanced and modern BI workflow. In this way, viewers can follow a clear learning and project path across multiple reporting platforms: from <strong>SSRS</strong>, to <strong>Tableau</strong>, and then to <strong>Power BI</strong>.
+  </p>
+  <p>
+    The purpose of this series is not only to present completed projects, but also to help viewers understand how reporting, dashboarding, and business intelligence evolve across different tools and real-world project scenarios.
+  </p>
+  <p>
+    <strong>Professional Availability:</strong> I am currently and actively seeking <strong>remote work</strong>, <strong>freelance opportunities</strong>, and <strong>project-based collaborations</strong> in areas such as SQL development, ETL/SSIS, SSRS reporting, Tableau dashboards, Power BI, HTML, CSS, JavaScript, and related data-driven solutions. If you have a professional opportunity, project requirement, or collaboration to offer, I would be pleased to connect and discuss it further.
+  </p>
+  <p>
+    For professional inquiries, remote opportunities, freelance projects, or collaboration discussions, please feel free to contact me.
+  </p>
+</section>
+
+<footer>
+  &copy; 2026 DunaHealthCareInsurance Project | SQL Server, CSV Export, Tableau Public Integration
+</footer>
